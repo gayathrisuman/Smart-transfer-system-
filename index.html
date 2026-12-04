@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | AI Experience Brain</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">✦</div>
+      <div>
+        <h2>Experience Brain</h2>
+        <p>Knowledge Hub</p>
+      </div>
+    </div>
+
+    <p class="menu-title">WORKSPACE</p>
+    <button class="nav active" data-section="dashboard">⌂ Dashboard</button>
+    <button class="nav" data-section="capture">＋ Capture Knowledge</button>
+    <button class="nav" data-section="library">▤ Knowledge Library</button>
+
+    <div class="sidebar-bottom">
+      <div class="profile-icon">EB</div>
+      <div>
+        <strong>{{ user_name }}</strong>
+        <p>Logged in</p>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">KNOWLEDGE MANAGEMENT PLATFORM</p>
+        <h1 id="pageTitle">Dashboard</h1>
+      </div>
+      <form action="{{ url_for('logout') }}" method="POST">
+        <button class="secondary-btn" type="submit">Logout ↗</button>
+      </form>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="section">
+
+      <div class="welcome">
+        <div>
+          <p class="eyebrow light">WELCOME, {{ user_name }}</p>
+          <h2>Every experience matters.</h2>
+          <p>Capture practical knowledge. Preserve valuable experience. Help others learn.</p>
+          <button class="primary-btn" data-go="capture">＋ Capture Knowledge</button>
+        </div>
+        <div class="welcome-symbol">✦</div>
+      </div>
+
+      <div class="stats">
+
+        <div class="stat-card">
+          <span class="stat-icon purple">▤</span>
+          <p>Total Knowledge</p>
+          <h2 id="totalCount">0</h2>
+          <small>Saved knowledge entries</small>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon blue">▧</span>
+          <p>Departments</p>
+          <h2 id="departmentCount">0</h2>
+          <small>Departments represented</small>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon orange">✦</span>
+          <p>Knowledge Categories</p>
+          <h2 id="categoryCount">0</h2>
+          <small>Types of experience</small>
+        </div>
+
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <h2>Recently Captured</h2>
+          <p>Latest knowledge entries</p>
+        </div>
+        <button class="text-btn" data-go="library">View all →</button>
+      </div>
+
+      <div id="recentList" class="knowledge-grid"></div>
+
+    </section>
+
+    <!-- CAPTURE KNOWLEDGE -->
+    <section id="capture" class="section hidden">
+
+      <div class="panel">
+        <h2>Capture Practical Knowledge</h2>
+        <p class="muted">Save work procedures, troubleshooting tips, photos and training videos.</p>
+
+        <form id="knowledgeForm" enctype="multipart/form-data">
+
+          <label for="title">Knowledge title *</label>
+          <input
+            id="title"
+            name="title"
+            required
+            maxlength="150"
+            placeholder="e.g. How to troubleshoot machine overheating"
+          >
+
+          <div class="form-row">
+
+            <div>
+              <label for="department">Department *</label>
+              <input
+                id="department"
+                name="department"
+                required
+                maxlength="100"
+                placeholder="e.g. Maintenance"
+              >
+            </div>
+
+            <div>
+              <label for="category">Category *</label>
+              <select id="category" name="category" required>
+                <option value="SOP">Standard Operating Procedure</option>
+                <option value="Troubleshooting">Troubleshooting</option>
+                <option value="Practical Tip">Practical Tip</option>
+                <option value="Training">Training</option>
+                <option value="Project Experience">Project Experience</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+          </div>
+
+          <label for="description">Knowledge details *</label>
+          <textarea
+            id="description"
+            name="description"
+            rows="6"
+            required
+            maxlength="10000"
+            placeholder="Explain the problem, steps followed, solution and useful tips..."
+          ></textarea>
+
+          <div class="upload-panel">
+            <h3>📎 Attach Experience Files</h3>
+            <p class="muted">Upload a photo, demonstration video, voice recording or document.</p>
+
+            <label for="file">Choose image, video, audio or document</label>
+
+            <input
+              type="file"
+              id="file"
+              name="file"
+              accept=".png,.jpg,.jpeg,.gif,.webp,.mp4,.webm,.mov,.mp3,.wav,.ogg,.pdf,.txt"
+            >
+
+            <small>
+              Supported: JPG, PNG, GIF, WEBP, MP4, WEBM, MOV, MP3, WAV, OGG, PDF, TXT.
+              Maximum 100 MB.
+            </small>
+
+            <div id="filePreview" class="file-preview"></div>
+          </div>
+
+          <div class="form-actions">
+            <button type="reset" class="secondary-btn">Clear form</button>
+            <button type="submit" class="primary-btn" id="saveButton">
+              Save Knowledge →
+            </button>
+          </div>
+
+          <p id="formMessage" class="message" role="status"></p>
+
+        </form>
+      </div>
+
+    </section>
+
+    <!-- KNOWLEDGE LIBRARY + VOICE SEARCH -->
+    <section id="library" class="section hidden">
+
+      <div class="section-heading">
+        <div>
+          <h2>Smart Knowledge Search</h2>
+          <p class="muted">
+            Find solutions using machine names, error codes, keywords and employee experience.
+          </p>
+        </div>
+      </div>
+
+      <div class="smart-search-panel">
+
+        <div class="search-bar">
+          <span>⌕</span>
+
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Try: Motor overheating, E102, machine failure..."
+            autocomplete="off"
+          >
+
+          <button type="button" id="voiceSearchBtn" class="secondary-btn">
+            🎤 Speak
+          </button>
+
+          <button type="button" id="clearSearch" class="secondary-btn">
+            Clear
+          </button>
+        </div>
+
+        <p id="voiceStatus" class="muted" aria-live="polite"></p>
+
+        <div class="search-hints">
+          <span>Try searching:</span>
+
+          <button type="button" class="search-chip" data-search="motor">
+            Motor
+          </button>
+
+          <button type="button" class="search-chip" data-search="error">
+            Error
+          </button>
+
+          <button type="button" class="search-chip" data-search="maintenance">
+            Maintenance
+          </button>
+
+          <button type="button" class="search-chip" data-search="troubleshooting">
+            Troubleshooting
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="search-result-heading">
+        <h3>Search Results</h3>
+        <p id="searchResultCount" class="muted">Showing all knowledge</p>
+      </div>
+
+      <div id="libraryList" class="knowledge-grid"></div>
+
+    </section>
+
+    <footer>AI Experience Brain · Flask + JSON local prototype</footer>
+
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+<!-- AI IMAGE ANALYSIS -->
+<div id="aiImageSection" style="position:fixed;bottom:25px;right:25px;z-index:9999;">
+    <button id="aiOpenBtn" style="background:#7045df;color:white;padding:15px 22px;border:0;border-radius:25px;cursor:pointer;">
+        ✨ AI Image Analysis
+    </button>
+
+    <div id="aiPanel" style="display:none;background:white;color:#222;padding:20px;width:320px;max-width:85vw;border-radius:15px;box-shadow:0 4px 20px #999;margin-bottom:10px;">
+        <h2>AI Image Analysis</h2>
+        <p>Upload a machine image for AI analysis.</p>
+
+        <input type="file" id="aiImageFile" accept="image/png,image/jpeg,image/webp">
+
+        <img id="aiPreview" style="display:none;width:100%;max-height:180px;object-fit:contain;margin-top:10px;">
+
+        <button id="aiAnalyzeBtn" style="background:#7045df;color:white;padding:10px;border:0;border-radius:8px;width:100%;margin-top:12px;cursor:pointer;">
+            Analyze Image
+        </button>
+
+        <p id="aiStatus"></p>
+        <div id="aiResult" style="white-space:pre-wrap;line-height:1.5;"></div>
+    </div>
+</div>
+
+<script>
+const aiOpenBtn = document.getElementById("aiOpenBtn");
+const aiPanel = document.getElementById("aiPanel");
+const aiImageFile = document.getElementById("aiImageFile");
+const aiPreview = document.getElementById("aiPreview");
+const aiAnalyzeBtn = document.getElementById("aiAnalyzeBtn");
+const aiStatus = document.getElementById("aiStatus");
+const aiResult = document.getElementById("aiResult");
+
+aiOpenBtn.addEventListener("click", () => {
+    aiPanel.style.display =
+        aiPanel.style.display === "block" ? "none" : "block";
+});
+
+aiImageFile.addEventListener("change", () => {
+    const file = aiImageFile.files[0];
+    aiResult.textContent = "";
+
+    if (!file) return;
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+        aiStatus.textContent = "Choose JPG, PNG or WEBP.";
+        aiImageFile.value = "";
+        return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+        aiStatus.textContent = "Image must be below 10 MB.";
+        aiImageFile.value = "";
+        return;
+    }
+
+    aiPreview.src = URL.createObjectURL(file);
+    aiPreview.style.display = "block";
+    aiStatus.textContent = "Image selected successfully.";
+});
+
+aiAnalyzeBtn.addEventListener("click", async () => {
+    const file = aiImageFile.files[0];
+
+    if (!file) {
+        aiStatus.textContent = "Please select an image first.";
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("image", file);
+
+    aiAnalyzeBtn.disabled = true;
+    aiStatus.textContent = "AI is analyzing your image...";
+
+    try {
+        const response = await fetch("/api/analyze-image", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Analysis failed.");
+        }
+
+        aiResult.textContent = data.analysis;
+        aiStatus.textContent = "Analysis completed!";
+
+    } catch (error) {
+        aiStatus.textContent = error.message;
+    } finally {
+        aiAnalyzeBtn.disabled = false;
+    }
+});
+</script>
+
+</body>
+</html>

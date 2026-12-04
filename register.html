@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | Experience Brain</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <div class="logo">✦</div>
+    <p class="eyebrow">KNOWLEDGE MANAGEMENT PLATFORM</p>
+    <h1>Create your account</h1>
+    <p class="muted">Start preserving valuable employee experience.</p>
+
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('register') }}">
+      <label for="name">Full name</label>
+      <input id="name" name="name" required maxlength="100"
+             autocomplete="name" placeholder="Enter your name">
+
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" required maxlength="254"
+             autocomplete="email" placeholder="you@example.com">
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password"
+             minlength="8" required autocomplete="new-password"
+             placeholder="At least 8 characters">
+
+      <button class="primary-btn full-width" type="submit">
+        Create Account →
+      </button>
+    </form>
+
+    <p class="auth-switch">
+      Already have an account?
+      <a href="{{ url_for('login') }}">Log in</a>
+    </p>
+  </main>
+</body>
+</html>

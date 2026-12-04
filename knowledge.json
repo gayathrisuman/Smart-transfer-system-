@@ -1,0 +1,45 @@
+{
+  "users": [
+    {
+      "id": "724f3232-0359-4f77-ae56-b17a0d5d53f8",
+      "name": "cherma",
+      "email": "chermaselvi.it24@krct.ac.in",
+      "password_hash": "scrypt:32768:8:1$78Ug1zOBFRuvILwC$5f6552f386abbb570f225c25e74def1a641aaf8f909959270aa491300dcee62c8b42c21638be22e42e83586f9ca8251d8e7249d3e88d5679fdb94fd19c093349"
+    },
+    {
+      "id": "82f9dd2d-6fe3-4843-89ed-1df7fe0f7b1e",
+      "name": "Cherma Selvi",
+      "email": "chermaselvi2233@gmail.com",
+      "password_hash": "scrypt:32768:8:1$2JOTcwKxGudwFGVh$e08a907279094121de0681f0370b005c884d2a02029d04d98ff3b434193aa3452bacd74b18efd9c77a70064be4cd38641fa9b2b5a5af72beeca03c1e7415260f"
+    },
+    {
+      "id": "8738dc49-8ad5-43e3-83da-4af2f4deda0b",
+      "name": "cherma",
+      "email": "cherma22@gmail.com",
+      "password_hash": "scrypt:32768:8:1$CKdEFMl7Ykey4WvH$ab76eb44df4a6a39d069b61912d1cd93dbcee7abc7d4732bc139dfd9c8ea459de5fe3b92f9aba695f694a16cac78e55435602b07d7719852ef1eef0e509aa73a"
+    },
+    {
+      "id": "cf55f056-f37d-4bc0-a15b-158edd1468e7",
+      "name": "cherma",
+      "email": "cherma33@gmail.com",
+      "password_hash": "scrypt:32768:8:1$XZ67Lh4WqLOR6NrV$55827d917e8bc2dbcd62b5ffacba45aec6532bfc7ebd5faf01d4d2b0bc9cb442a73f81ca65c5cf8cd8823d7fcabeee1541e1c59135520afcb01223b71ba62053"
+    },
+    {
+      "id": "4ea97f8d-9e8c-4948-83cd-2e7714d05f6b",
+      "name": "deepa",
+      "email": "deepa123@gmail.com",
+      "password_hash": "scrypt:32768:8:1$djbqkZbSpeLdrir8$d8cef105b89e4facd6b6fd2ee7dff0e090ed0a78c3f7a609828a78b831d289cb11e7792536bc980ee92b77011dc1d913c55f2b105b5ac8089bfa6f471a118a9f"
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "5ff1981d-00ff-462d-a3a5-e1eb9fa4442e",
+      "user_email": "chermaselvi.it24@krct.ac.in",
+      "title": "how to troubleshoot machine overheating",
+      "department": "Maintance",
+      "category": "Troubleshooting",
+      "description": "problem,solution and additional features",
+      "created_at": "2026-10-28T17:37:57.443937+00:00"
+    }
+  ]
+}
